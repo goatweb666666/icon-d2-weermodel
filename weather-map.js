@@ -58,3 +58,9 @@ const WeatherMap = {
 };
 
 window.WeatherMap = WeatherMap;
+WeatherMap.showRainInfo = function() {
+  const info = document.getElementById("rainInfo");
+  if (info) {
+    info.textContent = "Neerslaglaag: databron wordt voorbereid";
+  }
+};
