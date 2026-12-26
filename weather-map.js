@@ -9,7 +9,7 @@ const WeatherMap = {
     const container = document.getElementById("weatherMap");
     if (!container || this.map) return;
 
-    this.map = L.map("weatherMap").setView([52.2, 5.3], 7);
+  this.map = L.map("weatherMap").setView([51.8, 5.0], 6);
 
     L.tileLayer(
       "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
