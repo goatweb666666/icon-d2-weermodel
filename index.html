@@ -30,6 +30,8 @@ td,th{padding:10px;border-bottom:1px solid #344d65;text-align:left}
 .tablewrap{overflow-x:auto;margin-top:15px}
 footer{text-align:center;padding:25px;color:#8298ac}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
 <header>
@@ -99,6 +101,31 @@ footer{text-align:center;padding:25px;color:#8298ac}
 <p>Locatie: Rolde, Drenthe</p>
 <p id="updated">Laatste gegevens: nog niet geladen</p>
 </div>
+<section style="margin:20px 0;">
+  <h2>🌦️ Interactieve ICON-D2 weerkaart</h2>
+
+  <div id="weatherMap" style="height:500px;width:100%;border-radius:12px;"></div>
+
+  <p id="mapHour">Verwachting +0 uur</p>
+
+  <input
+    type="range"
+    id="mapTimeline"
+    min="0"
+    max="48"
+    value="0"
+    oninput="WeatherMap.setHour(this.value)"
+    style="width:100%;"
+  >
+
+  <button onclick="WeatherMap.play()" id="playButton">
+    ▶ Afspelen
+  </button>
+
+  <button onclick="WeatherMap.pause()">
+    ⏸ Pauze
+  </button>
+</section>
 </main>
 <footer>Eigen weermodelproject · ICON-D2</footer>
 
@@ -228,6 +255,10 @@ async function loadWeather(){
   }
 }
 loadWeather();
+</script>
+<script src="weather-map.js"></script>
+<script>
+window.addEventListener("load", () => WeatherMap.init());
 </script>
 </body>
 </html>
