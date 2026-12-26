@@ -3,128 +3,231 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ICON-D2 Weermodel</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #101923;
-  color: #eef5fc;
-  font-family: Arial, sans-serif;
-}
-header {
-  background: #172635;
-  padding: 22px;
-  border-bottom: 1px solid #34495c;
-}
-header h1 { margin: 0; font-size: 25px; }
-header p { color: #9eb4c9; margin-bottom: 0; }
-main { max-width: 1200px; margin: auto; padding: 20px; }
-.status { color: #72d6a0; font-size: 13px; }
-h2 { font-size: 19px; }
-.layers {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
-  gap: 10px;
-}
-button {
-  background: #203449;
-  color: white;
-  border: 1px solid #38516b;
-  border-radius: 9px;
-  padding: 14px 10px;
-  cursor: pointer;
-  font-size: 14px;
-}
-button.active { background: #087caa; border-color: #36b9ed; }
-.map {
-  margin-top: 20px;
-  min-height: 330px;
-  background: #172b3b;
-  border: 1px solid #38516b;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  padding: 25px;
-}
-.map strong { font-size: 23px; }
-input { width: 100%; accent-color: #19a8e0; }
-.info {
-  margin-top: 15px;
-  background: #203449;
-  border-radius: 10px;
-  padding: 16px;
-  color: #b7c9da;
-}
-footer { text-align:center; color:#8196aa; padding:30px; }
+*{box-sizing:border-box}
+body{margin:0;background:#101923;color:#edf5ff;font-family:Arial,sans-serif}
+header{background:#192b3d;padding:22px;border-bottom:1px solid #38516b}
+header h1{margin:0;font-size:25px}
+header p{color:#a9bdcf}
+main{max-width:1150px;margin:auto;padding:20px}
+.status{color:#f4c66b;font-size:13px}
+.status.ok{color:#70dfa0}
+.status.error{color:#ff8585}
+h2{font-size:19px;margin-top:27px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+button{background:#203449;color:white;border:1px solid #405a73;border-radius:9px;padding:13px;cursor:pointer}
+button.active{background:#087caa;border-color:#42c7f5}
+.card{background:#1b2c3d;border:1px solid #344d65;border-radius:11px;padding:15px}
+.card small{color:#a9bdcf}
+.value{font-size:25px;font-weight:bold;margin-top:9px}
+.map{background:#172b3b;border:1px solid #38516b;border-radius:12px;padding:22px;text-align:center;margin-top:15px}
+input{width:100%;accent-color:#18a9e3}
+.info{background:#203449;padding:15px;border-radius:10px;margin-top:18px;color:#c5d5e4}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:10px;border-bottom:1px solid #344d65;text-align:left}
+.tablewrap{overflow-x:auto;margin-top:15px}
+footer{text-align:center;padding:25px;color:#8298ac}
 </style>
 </head>
 <body>
 <header>
-  <h1>🌦️ ICON-D2 WEERMODEL</h1>
-  <p>Fijnmazige weersverwachting Nederland</p>
-  <div class="status">● Modelviewer gestart</div>
+<h1>🌦️ ICON-D2 WEERMODEL</h1>
+<p>Fijnmazige weersverwachting Nederland</p>
+<div id="status" class="status">● Weergegevens ophalen...</div>
 </header>
 
 <main>
-  <h2>Weermodel selecteren</h2>
-  <div class="layers" id="layers">
-    <button class="active">Neerslag</button>
-    <button>CAPE</button>
-    <button>Temperatuur</button>
-    <button>Dauwpunt</button>
-    <button>Wind</button>
-    <button>Windstoten</button>
-    <button>Sneeuwval</button>
-    <button>Neerslagtype</button>
-    <button>Bewolking</button>
-    <button>Luchtdruk</button>
-    <button>CIN</button>
-    <button>Hagelpotentieel</button>
-  </div>
+<h2>Modelgegevens – Rolde, Drenthe</h2>
+<div class="grid">
+<div class="card"><small>Temperatuur</small><div class="value" id="temp">--</div></div>
+<div class="card"><small>Neerslag</small><div class="value" id="rain">--</div></div>
+<div class="card"><small>CAPE</small><div class="value" id="cape">--</div></div>
+<div class="card"><small>Wind</small><div class="value" id="wind">--</div></div>
+<div class="card"><small>Windstoten</small><div class="value" id="gust">--</div></div>
+<div class="card"><small>Sneeuwval</small><div class="value" id="snow">--</div></div>
+<div class="card"><small>Dauwpunt</small><div class="value" id="dew">--</div></div>
+<div class="card"><small>Bewolking</small><div class="value" id="cloud">--</div></div>
+</div>
 
-  <div class="map">
-    <div>
-      <strong id="mapTitle">Neerslag</strong>
-      <p>Interactieve modelkaart komt hier.</p>
-      <p>ICON-D2 / Nederland</p>
-    </div>
-  </div>
+<h2>Modelkaarten / parameters</h2>
+<div class="grid" id="layers">
+<button class="active" data-key="precipitation">Neerslag</button>
+<button data-key="cape">CAPE</button>
+<button data-key="temperature_2m">Temperatuur</button>
+<button data-key="dew_point_2m">Dauwpunt</button>
+<button data-key="wind_speed_10m">Wind</button>
+<button data-key="wind_gusts_10m">Windstoten</button>
+<button data-key="snowfall">Sneeuwval</button>
+<button data-key="weather_code">Neerslagtype / weer</button>
+<button data-key="lightning_potential">Bliksempotentieel</button>
+<button data-key="snowfall_height">Sneeuwgrens</button>
+<button data-key="freezing_level_height">Nulgradenniveau</button>
+<button data-key="cloud_cover">Bewolking</button>
+</div>
 
-  <h2>Verwachtingstijd</h2>
-  <input type="range" min="0" max="48" value="0" id="hours">
-  <p id="hourLabel">Verwachting: +0 uur</p>
+<div class="map">
+<div style="font-size:30px">🌍</div>
+<strong id="selectedTitle">Neerslag</strong>
+<p id="selectedValue">Wacht op modeldata...</p>
+<p id="selectedTime">--</p>
+<small>Dit is voorlopig een locatieverwachting, nog geen geografische neerslagkaart.</small>
+</div>
 
-  <div class="info">
-    <strong>Modelinformatie</strong>
-    <p>Model: ICON-D2</p>
-    <p>Resolutie: circa 2,1 km</p>
-    <p>Modelbereik: maximaal 48 uur</p>
-    <p>Databronnen: DWD en Open-Meteo</p>
-  </div>
+<h2>Verwachtingstijd</h2>
+<div class="card">
+<strong id="hourLabel">Prognose-uur 0</strong>
+<input type="range" min="0" max="47" value="0" id="hours">
+<div style="display:flex;justify-content:space-between;color:#a9bdcf">
+<small>Start</small><small>+48 uur</small>
+</div>
+</div>
+
+<h2>Uurlijkse modelgegevens</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Tijd</th><th>Temp.</th><th>Regen</th><th>CAPE</th><th>Wind</th><th>Windstoot</th><th>Sneeuw</th></tr></thead>
+<tbody id="forecastTable"><tr><td colspan="7">Gegevens worden geladen...</td></tr></tbody>
+</table>
+</div>
+
+<div class="info">
+<strong>Databron en model</strong>
+<p>Bron: Open-Meteo / DWD</p>
+<p>Model: ICON-D2 (indien beschikbaar voor deze locatie en tijd)</p>
+<p>Locatie: Rolde, Drenthe</p>
+<p id="updated">Laatste gegevens: nog niet geladen</p>
+</div>
 </main>
-
 <footer>Eigen weermodelproject · ICON-D2</footer>
 
 <script>
-const buttons = document.querySelectorAll(".layers button");
-const title = document.getElementById("mapTitle");
+const variables = [
+"temperature_2m","precipitation","rain","showers","snowfall",
+"dew_point_2m","wind_speed_10m","wind_direction_10m",
+"wind_gusts_10m","cape","cloud_cover","weather_code",
+"lightning_potential","snowfall_height","freezing_level_height"
+];
 
-buttons.forEach(button => {
-  button.addEventListener("click", () => {
-    buttons.forEach(b => b.classList.remove("active"));
+const units = {
+temperature_2m:"°C",precipitation:"mm",rain:"mm",showers:"mm",
+snowfall:"cm",dew_point_2m:"°C",wind_speed_10m:"km/u",
+wind_direction_10m:"°",wind_gusts_10m:"km/u",cape:"J/kg",
+cloud_cover:"%",weather_code:"",lightning_potential:"J/kg",
+snowfall_height:"m",freezing_level_height:"m"
+};
+
+const names = {
+temperature_2m:"Temperatuur",precipitation:"Neerslag",rain:"Regen",
+showers:"Buien",snowfall:"Sneeuwval",dew_point_2m:"Dauwpunt",
+wind_speed_10m:"Wind",wind_direction_10m:"Windrichting",
+wind_gusts_10m:"Windstoten",cape:"CAPE",cloud_cover:"Bewolking",
+weather_code:"Weercode",lightning_potential:"Bliksempotentieel",
+snowfall_height:"Sneeuwgrens",freezing_level_height:"Nulgradenniveau"
+};
+
+let weather = null;
+let selected = "precipitation";
+let hour = 0;
+
+const statusEl = document.getElementById("status");
+const slider = document.getElementById("hours");
+
+function value(key,index){
+  const values = weather?.hourly?.[key];
+  if(!values || values[index] === null || values[index] === undefined) return "--";
+  return values[index];
+}
+
+function formatted(key,index){
+  const v=value(key,index);
+  return v==="--" ? v : Number(v).toFixed(1)+" "+(units[key]||"");
+}
+
+function update(){
+  if(!weather) return;
+  const h=hour;
+  document.getElementById("temp").textContent=formatted("temperature_2m",h);
+  document.getElementById("rain").textContent=formatted("precipitation",h);
+  document.getElementById("cape").textContent=formatted("cape",h);
+  document.getElementById("wind").textContent=formatted("wind_speed_10m",h);
+  document.getElementById("gust").textContent=formatted("wind_gusts_10m",h);
+  document.getElementById("snow").textContent=formatted("snowfall",h);
+  document.getElementById("dew").textContent=formatted("dew_point_2m",h);
+  document.getElementById("cloud").textContent=formatted("cloud_cover",h);
+
+  document.getElementById("hourLabel").textContent="Prognose: "+weather.hourly.time[h];
+  document.getElementById("selectedTitle").textContent=names[selected];
+  document.getElementById("selectedValue").textContent=formatted(selected,h);
+  document.getElementById("selectedTime").textContent=weather.hourly.time[h];
+
+  const tbody=document.getElementById("forecastTable");
+  tbody.innerHTML="";
+  for(let i=h;i<Math.min(h+12,weather.hourly.time.length);i++){
+    const tr=document.createElement("tr");
+    const cells=[
+      weather.hourly.time[i].replace("T"," "),
+      formatted("temperature_2m",i),
+      formatted("precipitation",i),
+      formatted("cape",i),
+      formatted("wind_speed_10m",i),
+      formatted("wind_gusts_10m",i),
+      formatted("snowfall",i)
+    ];
+    cells.forEach(item=>{
+      const td=document.createElement("td");
+      td.textContent=item;
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  }
+}
+
+document.querySelectorAll("#layers button").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll("#layers button").forEach(b=>b.classList.remove("active"));
     button.classList.add("active");
-    title.textContent = button.textContent;
+    selected=button.dataset.key;
+    update();
   });
 });
 
-const hours = document.getElementById("hours");
-hours.addEventListener("input", () => {
-  document.getElementById("hourLabel").textContent =
-    "Verwachting: +" + hours.value + " uur";
+slider.addEventListener("input",()=>{
+  hour=Number(slider.value);
+  update();
 });
+
+async function loadWeather(){
+  try{
+    const params=new URLSearchParams({
+      latitude:"52.985",
+      longitude:"6.65",
+      hourly:variables.join(","),
+      timezone:"Europe/Amsterdam",
+      forecast_hours:"48",
+      models:"dwd_icon_d2"
+    });
+    const response=await fetch("https://api.open-meteo.com/v1/dwd-icon?"+params);
+    if(!response.ok) throw new Error("Weerdata niet beschikbaar (HTTP "+response.status+")");
+    const data=await response.json();
+    if(!data.hourly || !data.hourly.time?.length) throw new Error("Geen uurlijkse gegevens ontvangen.");
+    weather=data;
+    slider.max=weather.hourly.time.length-1;
+    slider.value=0;
+    hour=0;
+    statusEl.textContent="● Weerdata succesvol geladen";
+    statusEl.className="status ok";
+    document.getElementById("updated").textContent="Data opgehaald: "+new Date().toLocaleString("nl-NL");
+    update();
+  }catch(error){
+    statusEl.textContent="● Laden mislukt: "+error.message;
+    statusEl.className="status error";
+    document.getElementById("forecastTable").innerHTML=
+      '<tr><td colspan="7">De gegevens konden niet worden geladen. Probeer later opnieuw.</td></tr>';
+  }
+}
+loadWeather();
 </script>
 </body>
 </html>
