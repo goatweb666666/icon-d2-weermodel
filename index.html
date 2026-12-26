@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICON-D2 Weermodel</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #101923;
+  color: #eef5fc;
+  font-family: Arial, sans-serif;
+}
+header {
+  background: #172635;
+  padding: 22px;
+  border-bottom: 1px solid #34495c;
+}
+header h1 { margin: 0; font-size: 25px; }
+header p { color: #9eb4c9; margin-bottom: 0; }
+main { max-width: 1200px; margin: auto; padding: 20px; }
+.status { color: #72d6a0; font-size: 13px; }
+h2 { font-size: 19px; }
+.layers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
+  gap: 10px;
+}
+button {
+  background: #203449;
+  color: white;
+  border: 1px solid #38516b;
+  border-radius: 9px;
+  padding: 14px 10px;
+  cursor: pointer;
+  font-size: 14px;
+}
+button.active { background: #087caa; border-color: #36b9ed; }
+.map {
+  margin-top: 20px;
+  min-height: 330px;
+  background: #172b3b;
+  border: 1px solid #38516b;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 25px;
+}
+.map strong { font-size: 23px; }
+input { width: 100%; accent-color: #19a8e0; }
+.info {
+  margin-top: 15px;
+  background: #203449;
+  border-radius: 10px;
+  padding: 16px;
+  color: #b7c9da;
+}
+footer { text-align:center; color:#8196aa; padding:30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🌦️ ICON-D2 WEERMODEL</h1>
+  <p>Fijnmazige weersverwachting Nederland</p>
+  <div class="status">● Modelviewer gestart</div>
+</header>
+
+<main>
+  <h2>Weermodel selecteren</h2>
+  <div class="layers" id="layers">
+    <button class="active">Neerslag</button>
+    <button>CAPE</button>
+    <button>Temperatuur</button>
+    <button>Dauwpunt</button>
+    <button>Wind</button>
+    <button>Windstoten</button>
+    <button>Sneeuwval</button>
+    <button>Neerslagtype</button>
+    <button>Bewolking</button>
+    <button>Luchtdruk</button>
+    <button>CIN</button>
+    <button>Hagelpotentieel</button>
+  </div>
+
+  <div class="map">
+    <div>
+      <strong id="mapTitle">Neerslag</strong>
+      <p>Interactieve modelkaart komt hier.</p>
+      <p>ICON-D2 / Nederland</p>
+    </div>
+  </div>
+
+  <h2>Verwachtingstijd</h2>
+  <input type="range" min="0" max="48" value="0" id="hours">
+  <p id="hourLabel">Verwachting: +0 uur</p>
+
+  <div class="info">
+    <strong>Modelinformatie</strong>
+    <p>Model: ICON-D2</p>
+    <p>Resolutie: circa 2,1 km</p>
+    <p>Modelbereik: maximaal 48 uur</p>
+    <p>Databronnen: DWD en Open-Meteo</p>
+  </div>
+</main>
+
+<footer>Eigen weermodelproject · ICON-D2</footer>
+
+<script>
+const buttons = document.querySelectorAll(".layers button");
+const title = document.getElementById("mapTitle");
+
+buttons.forEach(button => {
+  button.addEventListener("click", () => {
+    buttons.forEach(b => b.classList.remove("active"));
+    button.classList.add("active");
+    title.textContent = button.textContent;
+  });
+});
+
+const hours = document.getElementById("hours");
+hours.addEventListener("input", () => {
+  document.getElementById("hourLabel").textContent =
+    "Verwachting: +" + hours.value + " uur";
+});
+</script>
+</body>
+</html>
